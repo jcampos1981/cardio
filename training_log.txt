@@ -1,0 +1,168 @@
+2025-11-16 19:22:27.636828: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+2025-11-16 19:22:27.637440: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2025-11-16 19:22:27.736214: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2025-11-16 19:22:31.782083: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2025-11-16 19:22:31.796388: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+TensorFlow version: 2.20.0
+2025-11-16 19:22:32.701229: E external/local_xla/xla/stream_executor/cuda/cuda_platform.cc:51] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+GPU available: []
+
+============================================================
+Loading data...
+============================================================
+Train: 347 samples
+Test: 149 samples
+
+MACE distribution:
+OUTCOME MACE
+0    261
+1     29
+2     57
+Name: count, dtype: int64
+
+SEVERITY distribution:
+OUTCOME SEVERITY
+0    230
+1    117
+Name: count, dtype: int64
+
+============================================================
+Training 5-Fold CV with Neural Networks (Top 41 SNPs + Embeddings)
+============================================================
+
+============================================================
+Fold 1/5
+============================================================
+
+Top 41 SNPs selected for this fold
+MI Score range: 0.0281 - 0.0067
+
+--- Training MACE Model ---
+Best epoch: 20
+Val Loss: 0.7290
+QWK Score: -0.0567
+
+--- Training SEVERITY Model ---
+Best epoch: 6
+Val Loss: 0.6436
+Weighted Log Loss: 0.6219
+
+============================================================
+
+============================================================
+Fold 2/5
+============================================================
+
+Top 41 SNPs selected for this fold
+MI Score range: 0.0261 - 0.0070
+
+--- Training MACE Model ---
+Best epoch: 16
+Val Loss: 0.8118
+QWK Score: 0.0452
+
+--- Training SEVERITY Model ---
+Best epoch: 8
+Val Loss: 0.6613
+Weighted Log Loss: 0.6492
+
+============================================================
+
+============================================================
+Fold 3/5
+============================================================
+
+Top 41 SNPs selected for this fold
+MI Score range: 0.0215 - 0.0069
+
+--- Training MACE Model ---
+Best epoch: 18
+Val Loss: 0.7120
+QWK Score: 0.1450
+
+--- Training SEVERITY Model ---
+Best epoch: 19
+Val Loss: 0.6210
+Weighted Log Loss: 0.5656
+
+============================================================
+
+============================================================
+Fold 4/5
+============================================================
+
+Top 41 SNPs selected for this fold
+MI Score range: 0.0234 - 0.0072
+
+--- Training MACE Model ---
+Best epoch: 12
+Val Loss: 0.7069
+QWK Score: 0.0686
+
+--- Training SEVERITY Model ---
+Best epoch: 6
+Val Loss: 0.6450
+Weighted Log Loss: 0.5925
+
+============================================================
+
+============================================================
+Fold 5/5
+============================================================
+
+Top 41 SNPs selected for this fold
+MI Score range: 0.0227 - 0.0065
+
+--- Training MACE Model ---
+Best epoch: 36
+Val Loss: 0.7566
+QWK Score: 0.0107
+
+--- Training SEVERITY Model ---
+Best epoch: 4
+Val Loss: 0.6620
+Weighted Log Loss: 0.6512
+
+============================================================
+
+============================================================
+FINAL CROSS-VALIDATION RESULTS
+============================================================
+Average QWK: 0.0426 (+/- 0.0664)
+QWK per fold: ['-0.0567', '0.0452', '0.1450', '0.0686', '0.0107']
+
+Official CV Score: 0.0318
+============================================================
+
+============================================================
+SUBMISSION GENERATED
+============================================================
+
+Submission saved: cardihack_submission_neural_embeddings.csv
+Submission shape: (149, 3)
+
+First 5 rows:
+   trustii_id  OUTCOME MACE  OUTCOME SEVERITY
+0           1             0          0.355550
+1           2             0          0.457081
+2           3             0          0.373236
+3           4             0          0.409548
+4           5             0          0.442875
+
+MACE distribution in test predictions:
+OUTCOME MACE
+0    144
+2      5
+Name: count, dtype: int64
+
+SEVERITY statistics in test predictions:
+count    149.000000
+mean       0.403761
+std        0.046729
+min        0.286538
+25%        0.374180
+50%        0.409364
+75%        0.439648
+max        0.501159
+Name: OUTCOME SEVERITY, dtype: float64
