@@ -1,0 +1,207 @@
+======================================================================
+CardI-HACK: Heterogeneous Ensemble Strategy
+======================================================================
+Algorithms: LightGBM + XGBoost + CatBoost
+Models: 6 total (3 for MACE, 3 for SEVERITY)
+Strategy: 5-Fold CV + Weighted Ensemble Optimization
+======================================================================
+
+======================================================================
+Loading data...
+======================================================================
+Train: 347 samples
+Test: 149 samples
+
+MACE distribution:
+OUTCOME MACE
+0    261
+1     29
+2     57
+Name: count, dtype: int64
+
+SEVERITY distribution:
+OUTCOME SEVERITY
+0    230
+1    117
+Name: count, dtype: int64
+
+======================================================================
+Model Hyperparameters
+======================================================================
+✓ LightGBM: MACE (multiclass), SEVERITY (binary)
+✓ XGBoost: MACE (softprob), SEVERITY (logistic)
+✓ CatBoost: MACE (MultiClass), SEVERITY (Logloss)
+
+======================================================================
+Training 5-Fold Cross-Validation (3 Algorithms × 2 Outcomes = 6 Models)
+======================================================================
+
+======================================================================
+Fold 1/5
+======================================================================
+Top 41 SNPs selected (MI: 0.0281 - 0.0067)
+
+[MACE Models]
+Training until validation scores don't improve for 50 rounds
+Early stopping, best iteration is:
+[6]	valid_0's multi_logloss: 0.96405
+  LightGBM QWK: 0.0827
+  XGBoost QWK: 0.2521
+  CatBoost QWK: -0.0329
+
+[SEVERITY Models]
+Training until validation scores don't improve for 50 rounds
+Early stopping, best iteration is:
+[1]	valid_0's binary_logloss: 0.533303
+  LightGBM LogLoss: 0.5333
+  XGBoost LogLoss: 0.5275
+  CatBoost LogLoss: 0.5414
+
+======================================================================
+Fold 2/5
+======================================================================
+Top 41 SNPs selected (MI: 0.0261 - 0.0070)
+
+[MACE Models]
+Training until validation scores don't improve for 50 rounds
+Early stopping, best iteration is:
+[7]	valid_0's multi_logloss: 0.969151
+  LightGBM QWK: 0.2270
+  XGBoost QWK: 0.1217
+  CatBoost QWK: -0.0132
+
+[SEVERITY Models]
+Training until validation scores don't improve for 50 rounds
+Early stopping, best iteration is:
+[22]	valid_0's binary_logloss: 0.583448
+  LightGBM LogLoss: 0.5834
+  XGBoost LogLoss: 0.5776
+  CatBoost LogLoss: 0.5786
+
+======================================================================
+Fold 3/5
+======================================================================
+Top 41 SNPs selected (MI: 0.0215 - 0.0069)
+
+[MACE Models]
+Training until validation scores don't improve for 50 rounds
+Early stopping, best iteration is:
+[16]	valid_0's multi_logloss: 0.961993
+  LightGBM QWK: 0.0211
+  XGBoost QWK: -0.0317
+  CatBoost QWK: -0.0132
+
+[SEVERITY Models]
+Training until validation scores don't improve for 50 rounds
+Early stopping, best iteration is:
+[19]	valid_0's binary_logloss: 0.561837
+  LightGBM LogLoss: 0.5618
+  XGBoost LogLoss: 0.5436
+  CatBoost LogLoss: 0.5647
+
+======================================================================
+Fold 4/5
+======================================================================
+Top 41 SNPs selected (MI: 0.0234 - 0.0072)
+
+[MACE Models]
+Training until validation scores don't improve for 50 rounds
+Early stopping, best iteration is:
+[8]	valid_0's multi_logloss: 0.97523
+  LightGBM QWK: 0.3062
+  XGBoost QWK: 0.0523
+  CatBoost QWK: 0.0686
+
+[SEVERITY Models]
+Training until validation scores don't improve for 50 rounds
+Early stopping, best iteration is:
+[21]	valid_0's binary_logloss: 0.562183
+  LightGBM LogLoss: 0.5622
+  XGBoost LogLoss: 0.5715
+  CatBoost LogLoss: 0.5751
+
+======================================================================
+Fold 5/5
+======================================================================
+Top 41 SNPs selected (MI: 0.0227 - 0.0065)
+
+[MACE Models]
+Training until validation scores don't improve for 50 rounds
+Early stopping, best iteration is:
+[23]	valid_0's multi_logloss: 0.965826
+  LightGBM QWK: 0.1070
+  XGBoost QWK: 0.1553
+  CatBoost QWK: 0.0011
+
+[SEVERITY Models]
+Training until validation scores don't improve for 50 rounds
+Early stopping, best iteration is:
+[11]	valid_0's binary_logloss: 0.513117
+  LightGBM LogLoss: 0.5131
+  XGBoost LogLoss: 0.4967
+  CatBoost LogLoss: 0.5133
+
+======================================================================
+5-Fold CV Training Complete!
+======================================================================
+
+======================================================================
+Optimizing Ensemble Weights
+======================================================================
+Optimizing weights for maximum CardI-HACK score...
+
+Optimal Weights:
+  LightGBM: 0.1096
+  XGBoost:  0.8791
+  CatBoost: 0.0113
+
+======================================================================
+FINAL CROSS-VALIDATION RESULTS
+======================================================================
+Official CV Score (Optimized Ensemble): 0.1084
+======================================================================
+
+Individual Model Scores (for reference):
+  LightGBM: 0.1128
+  XGBoost: 0.0883
+  CatBoost: 0.0075
+
+======================================================================
+Generating Final Test Predictions
+======================================================================
+
+Submission saved: cardihack_submission_ensemble_heterogeneous.csv
+Submission shape: (149, 3)
+
+First 5 rows:
+   trustii_id  OUTCOME MACE  OUTCOME SEVERITY
+0           1             0          0.176676
+1           2             0          0.284002
+2           3             0          0.212582
+3           4             0          0.309182
+4           5             0          0.290001
+
+MACE distribution in test predictions:
+OUTCOME MACE
+0    144
+2      5
+Name: count, dtype: int64
+
+SEVERITY statistics in test predictions:
+count    149.000000
+mean       0.263161
+std        0.067554
+min        0.140678
+25%        0.206165
+50%        0.262641
+75%        0.309280
+max        0.492781
+Name: OUTCOME SEVERITY, dtype: float64
+
+======================================================================
+ENSEMBLE HETEROGENEOUS TRAINING COMPLETE!
+======================================================================
+Final CV Score: 0.1084
+Target Score: 0.22
+Improvement over baseline (0.1993): -0.0909
+======================================================================
