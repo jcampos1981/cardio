@@ -1,0 +1,179 @@
+Dataset description:
+
+CardI-HACK Data Challenge
+
+Better Predicting the Prognosis of Hypertrophic Cardiomyopathy with Polygenic Risk Scores
+
+1. Important Notes on Dataset
+
+The CardI-HACK dataset is a synthetic cohort of ~500 patients, reconstructed from several hundred real-world patients with hypertrophic cardiomyopathy (HCM). Although synthetic, the dataset has been validated to preserve both representativity and usability.Each patient record includes Clinical variables at diagnosis, Disease severity parameters, Dozens of SNPs (genetic variants), Follow-up complications (MACE : major adverse CV events). The design of the dataset makes it suitable for developing polygenic risk scores (PRS) that integrate genetic and clinical features.
+2. Vision Behind CardI-HACK
+
+Hypertrophic cardiomyopathy (HCM) is the most frequent genetic cardiac disease. It is associated with left ventricular hypertrophy, arrhythmias, and risk of sudden cardiac death.
+While clinicians can evaluate disease severity using imaging and biomarkers, the genetic risk profile of each patient is harder to interpret. Single pathogenic variants do not explain the heterogeneity of outcomes. This is where polygenic risk scores (PRS) come in, by combining multiple common SNPs into aggregated scores, we may be able to predict prognosis more accurately and stratify patients at higher risk.
+3. Dataset Description
+
+The CardI-HACK dataset provides comprehensive synthetic patient-level information for ~500 HCM patients.
+
+3.1. Available Data per Patient
+
+Patient ID : randomly created, does not correspond nor correlate to anything.
+ 
+
+3.2. Clinical Characteristics (12 variables): 
+
+3.2.1. Age at baseline 
+
+3.2.2. Age at diagnosis
+
+3.2.3. BMI
+
+3.2.4. BSA
+
+3.2.5. Gender
+
+3.2.6. Maximum left ventricular wall thickness
+
+3.2.7. Intra-ventricular gradient 
+
+3.2.8. non-sustained ventricular tachycardia 
+
+3.2.9. Left ventricular ejection fraction
+
+3.2.10. History if sudden death recovered
+
+3.2.11. History of syncope in the previous 2 years
+
+3.2.12. Left atrial diameter 
+
+3.3. Genetic Data: 
+
+3.3.1. There are 288 common SNPs (genetic polymorphisms= multifactorial genetic background). SNP_1 to SNP_75 are to be prioritized in the configuration of the algorithm.
+
+3.3.2. Pathogenic variants coded (after panel of genes analysis = mendelian genetic background))
+
+"0" = no pathogenic or likely pathogenic (P/LP) variant, 
+
+"1" = one mutated gene with pathogenicity (P/LP) variants, 
+
+"2" = 2 (P/LP) variants in one or more genes
+
+4. Outcomes 
+
+4.1. OUTCOME SEVERITY: Characterisation of patient severity at Baseline
+
+4.2. OUTCOME MACE : Occurrence of major clinical events. Severe complications during follow-up: composite endpoint of arrhythmias, sudden cardiac death, heart failure, stroke.
+
+ Note: The dataset has been structured to allow both machine learning approaches and the derivation of polygenic risk scores.
+
+5. Challenge Objectives
+
+Participants are challenged to build models that - 
+
+5.1. Predict Patient Prognosis - Accurately classify which patients will develop severe complications during follow-up.
+
+5.2. Develop Polygenic Risk Scores (PRS) - Aggregate SNP data into PRS and demonstrate their prognostic value. Explore whether PRS alone or PRS + clinical features provide the best predictive power.
+
+5.3. Discover Key Features - Identify critical SNP combinations and clinical parameters linked to outcomes. Support interpretable insights that clinicians can use in practice.
+
+5.4. Enable Clinical Translation - Provide models that not only rank patients by risk but can be integrated into risk stratification strategies for management of HCM.
+
+6. Evaluation Criteria
+
+Submissions will be assessed using a balanced framework combining objective performance metrics and subjective scientific/clinical review. The aim is to reward both quantitative excellence and real-world utility.
+
+6.1. Objective Criteria: 70%
+
+Objective criteria are computed automatically from the submitted predictions and are fully reproducible.
+
+6.1.1. Targets & metrics
+
+6.1.1.1. OUTCOME SEVERITY (binary):
+Primary metric: Weighted Log Loss (greater penalty on false positives).
+Secondary (reported, not scored): AUC-ROC and PR-AUC for interpretability.
+
+6.1.1.2. OUTCOME MACE (ordinal, 0/1/2):
+Primary metric: Quadratic Weighted Kappa (QWK) (higher weight on larger mis-rankings).
+
+6.1.2. Leaderboard score (composite)
+
+SCORE = alpha × QWK + (1  ±) × RescaledLogLoss
+
+Log Loss is rescaled so that 0 = random and 1 = perfect.
+
+where:
+
+alpha = 0.7,
+
+QWK (Quadratic Weighted Kappa): computed on OUTCOME_MACE using label weights {0: 1, 1: 3, 2: 4}
+
+RescaledWeightedLogLoss =
+
+1  (WeightedLogLoss / WeightedDummyLogLoss)ifWeightedLogLoss d WeightedDummyLogLoss
+
+else(WeightedLogLoss  WeightedDummyLogLoss) / (WeightedWorstLogLoss  WeightedDummyLogLoss)
+
+computed on OUTCOME_SEVERITY using label weights {0: 1.5, 1: 1}
+
+WeightedDummyLogLoss: score obtained by a dummy model predicting the observed probability of OUTCOME_SEVERITY = 1
+
+WeightedWorstLogLoss: score obtained by predicting 0 when OUTCOME_SEVERITY = 1 and 1 when OUTCOME_SEVERITY = 0 
+
+6.1.3. To calculate this score, the expected submission format is as follows:
+
+OUTCOME_MACE: y  {0, 1, 2}, indicating the predicted class
+OUTCOME_SEVERITY: y  [0, 1], indicating the probability that OUTCOME_SEVERITY = 1
+
+6.1.4. Evaluation protocol
+
+6.1.4.1. All metrics calculated on the held-out evaluation split(s) defined by the organisers.
+
+6.1.4.2. Class definitions and label mappings are fixed as per the challenge dataset documentation.
+
+6.1.4.3. One official submission per team per submission window; the last valid submission before the deadline counts.
+
+ 6.2. Subjective Criteria: 30%
+
+Subjective criteria are assessed by the Scientific Committee using a standardised rubric.
+
+6.2.1. Scientific soundness (10%): clear methodology, handling of missing data and class imbalance, validation design, and statistical rigor.
+
+6.2.2. Interpretability & transparency (10%): model explanation (e.g., SHAP/feature importance), calibration checks, error analysis, and decision thresholds.
+
+6.2.3. Clinical relevance & feasibility (10%): plausibility of drivers, utility in clinical workflow, deployment considerations (speed, robustness, fairness).
+
+6.3. Compliance & Reproducibility (Pass/Fail)
+
+Entries must satisfy all of the following to be scored:
+
+6.3.1. Reproducible package: code, environment file, and concise README to regenerate predictions from raw challenge inputs.
+
+6.3.2. Data use compliance: adherence to license, privacy, and security constraints; no use of external patient-level data unless explicitly authorised.
+
+6.3.3. Model cards: brief documentation of intended use, limitations, and bias/fairness considerations.
+
+Non-compliant submissions are disqualified.
+
+6.4. Tiebreakers
+
+In case of identical Final Scores:
+
+6.4.1. Higher QWK (OUTCOME MACE)
+
+6.4.2. Lower Weighted Log Loss (OUTCOME SEVERITY)
+
+6.4.3. Better PR-AUC (OUTCOME SEVERITY)
+
+6.4.4. Scientific soundness sub-score
+
+6.4.5. Earlier valid submission
+
+ 
+
+6.5. Reporting Requirements (for top-ranked teams)
+
+6.5.1. One-page Methods Summary (d~1000 words) including model architecture, training scheme, preprocessing, and validation.
+
+6.5.2. Explainability appendix with top features, calibration plots, and failure cases.
+
+6.5.3. Execution profile (inference time, memory/compute footprint).

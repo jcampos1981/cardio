@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python:*)",
+      "Bash(pip install:*)",
+      "Bash(H:ToyotaCardiHackvenvScriptsactivate)",
+      "Bash(./venv/Scripts/pip:*)",
+      "Bash(PYTHONPATH=H:\\ToyotaCardiHack\\packages:$PYTHONPATH python:*)",
+      "Bash(ls:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
